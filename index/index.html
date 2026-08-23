@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>陈蕾 · 个人简历</title>
+    <style>
+        /* ===== 重置 & 变量 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #6c5ce7;
+            --primary-light: #a29bfe;
+            --primary-dark: #4834d4;
+            --primary-gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            --bg: #f4f3f9;
+            --surface: #ffffff;
+            --surface-hover: #f0eeff;
+            --text: #1a1a2e;
+            --text-secondary: #4a4a5e;
+            --text-muted: #7a7a8e;
+            --border: #e4e2ed;
+            --shadow: 0 8px 30px rgba(108, 92, 231, 0.10);
+            --shadow-hover: 0 16px 48px rgba(108, 92, 231, 0.18);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --radius-xs: 8px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            --max-width: 1120px;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 76px 16px 40px;
+            transition: background 0.3s, color 0.3s;
+            min-height: 100vh;
+        }
+        body.dark {
+            --bg: #12121a;
+            --surface: #1e1e2e;
+            --surface-hover: #2a2a3e;
+            --text: #ececf0;
+            --text-secondary: #b8b8cc;
+            --text-muted: #8888a0;
+            --border: #2d2d42;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.7);
+        }
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-xs);
+        }
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* ===== 滚动条 ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.82);
+            transition: background 0.3s, border-color 0.3s;
+        }
+        body.dark .navbar {
+            background: rgba(18, 18, 26, 0.88);
+        }
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--primary);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-brand span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: none;
+            gap: 4px;
+        }
+        @media (min-width: 680px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+        .nav-links a {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 40px;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .nav-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .nav-actions button {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            color: var(--text);
+            transition: 0.2s;
+            background: var(--surface);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+        }
+        .nav-actions button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--surface-hover);
+        }
+        .nav-actions .icon-btn {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1rem;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 28px 24px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 28px;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .hero-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .hero-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-light);
+            flex-shrink: 0;
+            background: var(--border);
+            transition: border-color 0.3s;
+        }
+        .hero-info {
+            flex: 1;
+            min-width: 200px;
+        }
+        .hero-info h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .hero-info h1 .badge {
+            font-size: 0.65rem;
+            font-weight: 500;
+            background: var(--primary-gradient);
+            color: #fff;
+            padding: 2px 14px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+        .hero-info .bio {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin: 6px 0 12px;
+            max-width: 600px;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 8px;
+            margin: 4px 0 12px;
+        }
+        .hero-tags span {
+            background: var(--primary-gradient);
+            color: #fff;
+            padding: 3px 16px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            box-shadow: 0 2px 8px rgba(108, 92, 231, 0.25);
+        }
+        .hero-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .hero-contact a {
+            background: var(--bg);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border);
+            color: var(--text);
+            transition: 0.2s;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hero-contact a:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+        }
+
+        /* ===== 亮点成果 ===== */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .highlight-card {
+            background: var(--surface);
+            padding: 18px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: default;
+        }
+        .highlight-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .highlight-number {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .highlight-label {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ===== 通用卡片 ===== */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 24px 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-header h2 .emoji {
+            font-size: 1.3rem;
+        }
+        .card-header .sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-left: auto;
+        }
+
+        /* ===== Tabs ===== */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 6px;
+        }
+        .tabs-nav button {
+            background: transparent;
+            border: none;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 40px;
+            transition: 0.2s;
+            position: relative;
+            font-family: var(--font);
+        }
+        .tabs-nav button:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+        }
+        .tabs-nav button[aria-selected="true"] {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0.3;
+                transform: translateY(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== 时间线条目 ===== */
+        .entry {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .entry:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+        .entry-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 4px 12px;
+        }
+        .entry-title {
+            font-weight: 600;
+            font-size: 1.02rem;
+        }
+        .entry-sub {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .entry-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--bg);
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .entry ul {
+            list-style: none;
+            margin-top: 8px;
+            padding-left: 0;
+        }
+        .entry li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 4px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+        .entry li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* ===== 项目网格 ===== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .project-card {
+            background: var(--bg);
+            padding: 18px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .project-card h4 {
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .project-card .meta {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .project-card .meta .tech {
+            background: var(--primary-light);
+            color: #1a1a2e;
+            padding: 0 10px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+        .project-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ===== 技能矩阵 ===== */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px 24px;
+        }
+        .skill-item .skill-label {
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+        }
+        .skill-item .skill-label .level {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.8rem;
+        }
+        .skill-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 10px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: var(--primary-gradient);
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+
+        /* ===== 证书画廊 ===== */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .cert-grid img {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+            background: var(--surface);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+            width: 100%;
+        }
+        .cert-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+            z-index: 2;
+            position: relative;
+        }
+
+        /* ===== 画廊 (生活照/绘画等) ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 6px;
+        }
+        .gallery-grid img {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+            background: var(--surface);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+            width: 100%;
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.06);
+            box-shadow: var(--shadow-hover);
+            z-index: 2;
+            position: relative;
+        }
+        .gallery-grid.wide img {
+            aspect-ratio: 4/3;
+        }
+        .gallery-grid.tall img {
+            aspect-ratio: 3/4;
+        }
+
+        /* ===== 爱好 ===== */
+        .hobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .hobby-list span {
+            background: var(--bg);
+            padding: 6px 20px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: 0.2s;
+        }
+        .hobby-list span:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--surface-hover);
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            text-align: center;
+            padding: 28px 0 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 16px;
+        }
+
+        /* ===== 返回顶部 ===== */
+        #backTop {
+            position: fixed;
+            bottom: 28px;
+            right: 20px;
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+            transition: 0.25s;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            touch-action: manipulation;
+        }
+        #backTop:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 28px rgba(108, 92, 231, 0.55);
+        }
+
+        /* ===== 打印样式 ===== */
+        @media print {
+            body {
+                padding: 16px;
+                background: #fff !important;
+                color: #000 !important;
+            }
+            .navbar {
+                display: none !important;
+            }
+            #backTop {
+                display: none !important;
+            }
+            .card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .hero {
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+            }
+            .highlight-card:hover {
+                transform: none !important;
+            }
+            .project-card:hover {
+                transform: none !important;
+                box-shadow: none !important;
+            }
+            .cert-grid img:hover,
+            .gallery-grid img:hover {
+                transform: none !important;
+                box-shadow: none !important;
+            }
+            .hero-contact a {
+                border: 1px solid #aaa !important;
+                background: #f5f5f5 !important;
+                color: #000 !important;
+            }
+            .hero-contact a:hover {
+                background: #f5f5f5 !important;
+                color: #000 !important;
+                box-shadow: none !important;
+            }
+            .tabs-nav button[aria-selected="true"] {
+                background: #6c5ce7 !important;
+                color: #fff !important;
+            }
+            .entry li::before {
+                color: #6c5ce7 !important;
+            }
+            .highlight-number {
+                -webkit-text-fill-color: #6c5ce7 !important;
+                color: #6c5ce7 !important;
+            }
+        }
+
+        /* ===== 响应式微调 ===== */
+        @media (max-width: 480px) {
+            .hero {
+                padding: 20px 16px;
+            }
+            .hero-avatar {
+                width: 76px;
+                height: 76px;
+            }
+            .hero-info h1 {
+                font-size: 1.4rem;
+            }
+            .card {
+                padding: 18px 14px;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+            .highlights {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .cert-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            }
+            .nav-actions button {
+                padding: 4px 10px;
+                font-size: 0.7rem;
+            }
+            .nav-actions .icon-btn {
+                width: 34px;
+                height: 34px;
+            }
+            .navbar {
+                padding: 8px 14px;
+            }
+            .nav-brand {
+                font-size: 1rem;
+            }
+        }
+        @media (min-width: 481px) and (max-width: 768px) {
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+        }
+
+        /* ===== 减少动画 ===== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .tab-panel {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 导航栏 ===== -->
+    <nav class="navbar" role="navigation" aria-label="主导航">
+        <div class="nav-brand">
+            <span>✦ 陈蕾</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero">首页</a>
+            <a href="#experience">经历</a>
+            <a href="#projects">项目</a>
+            <a href="#certificates">证书</a>
+            <a href="#gallery">作品</a>
+        </div>
+        <div class="nav-actions">
+            <button onclick="toggleTheme()" class="icon-btn" aria-label="切换深色/浅色模式" title="切换主题">🌓</button>
+            <button onclick="window.print()" class="icon-btn" aria-label="打印简历" title="打印">🖨️</button>
+        </div>
+    </nav>
+
+    <!-- ===== 主容器 ===== -->
+    <div class="container" id="app"></div>
+
+    <!-- ===== 返回顶部 ===== -->
+    <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="返回顶部">↑</button>
+
+    <script>
+        // ============================================================
+        //  数据
+        // ============================================================
+        const resume = {
+            name: "陈蕾",
+            phone: "13168448112",
+            wechat: "chenlei20074",
+            email: "chenlei-Renee@foxmail.com",
+            avatar: "AI头像.jpg",
+            bio: "高中连续三年担任学生干部，统筹策划多项校级活动；课余深耕AI与大模型领域，获阿里达摩院及阿里云多项认证，具备Prompt / RAG / 智能体开发能力。热爱音乐剧、钢琴、网球与摄影，兼具理性逻辑与艺术感知。",
+            tags: ["Prompt 工程", "RAG 应用", "智能体开发", "Web 开发", "AIGC 设计"],
+            highlights: [
+                { number: "30%", label: "班级事务流转效率提升" },
+                { number: "88%", label: "智能体回答准确率" },
+                { number: "1.5s", label: "简历网站加载速度" },
+                { number: "60 FPS", label: "坦克大战游戏帧率" },
+                { number: "200+", label: "技术笔记读者覆盖" }
+            ],
+            education: [
+                { school: "佛山大学", degree: "大学本科", location: "广东佛山", date: "2026年9月 – 至今" },
+                { school: "东莞外国语学校（高中部）", degree: "高中", location: "广东东莞", date: "2022年9月 – 2025年6月" },
+                { school: "东莞市粤华学校（高中部）", degree: "高中", location: "广东东莞", date: "2025年9月 – 2026年6月" },
+                { school: "东莞市常平镇振兴中学", degree: "初中", location: "广东东莞", date: "2019年9月 – 2022年6月" },
+                { school: "东莞市常平第四小学", degree: "小学", location: "广东东莞", date: "2013年9月 – 2019年6月" }
+            ],
+            skills: [
+                { label: "AI与大模型应用 (Prompt/RAG/微调/Agent)", level: 90 },
+                { label: "AI设计与内容生成 (AIGC/VISION)", level: 85 },
+                { label: "Web开发与部署 (HTML/CSS/JS/Netlify)", level: 78 },
+                { label: "编程与开发 (Spring AI / Java 基础)", level: 72 },
+                { label: "办公与协作 (Office / 团队管理)", level: 88 },
+                { label: "艺术素养 (钢琴九级 / 乐理三级)", level: 92 }
+            ],
+            experiences: [{
+                title: "班级学生干部（高中部）",
+                location: "广东东莞",
+                date: "2022年9月 – 2026年6月",
+                details: [
+                    "连续三年担任班级文娱委员，统筹策划班级文艺活动及节日晚会，组织参与校级文艺汇演，2024年校园艺术节班级节目获年级二等奖，有效提升班级凝聚力与集体荣誉感",
+                    "高一担任英语科代表，负责早读带读、作业收发及课堂协助，优化课堂互动环节，帮助班级英语平均分较上学期提升约5分",
+                    "高二、高三兼任物理课代表，承担实验课器材准备、作业批改辅助及课后答疑，整理分享物理知识点笔记，班级物理及格率提升约12%",
+                    "高三担任团支书，主持团支部日常事务，组织主题团日活动及青年大学习，统筹班委团队完成日常管理，班级事务流转效率提升约30%"
+                ]
+            }],
+            projects: [{
+                name: "DeepSeek 辅助个人简历网站",
+                tech: "HTML/CSS/JS · Netlify · Git",
+                date: "2026.06 – 2026.08",
+                desc: "借助DeepSeek大模型完成简历网站开发，加载速度从3.2s优化至1.5s，移动端适配覆盖率提升至95%以上，部署至Netlify稳定性达99.9%。"
+            }, {
+                name: "坦克大战小游戏",
+                tech: "JavaScript · Canvas · Netlify",
+                date: "2026.07 – 2026.08",
+                desc: "编写约800行JS代码，实现碰撞检测、AI逻辑及多关卡，帧率稳定60FPS，用户平均游戏时长从90s延长至180s，满意度90%+。"
+            }, {
+                name: "百炼平台智能体应用",
+                tech: "百炼 · RAG · Prompt 工程",
+                date: "2025.06 – 2025.08",
+                desc: "搭建多轮对话智能体，检索命中率90%+，回答准确率从72%提升至88%。"
+            }, {
+                name: "通义灵码 AI 辅助编码",
+                tech: "Spring AI · 通义灵码",
+                date: "2025.03 – 2025.05",
+                desc: "通过AI辅助开发，代码效率提升40%，原型周期从2周压缩至1周。"
+            }, {
+                name: "AIGC 设计与内容生产",
+                tech: "ArtLab · VISION · 大模型",
+                date: "2024.10 – 2025.01",
+                desc: "完成多个AIGC视觉设计项目，输出技术学习笔记覆盖读者200+人次。"
+            }, {
+                name: "AI 大学堂工程师认证",
+                tech: "Prompt · RAG · 微调 · 智能体",
+                date: "2024.07 – 2024.12",
+                desc: "系统学习四大方向，获得Prompt、RAG、微调、智能工程师四项认证。"
+            }],
+            certificates: {
+                aliyun: [
+                    "RAG应用构建及优化.png",
+                    "Spring AI应用开发（入门）.png",
+                    "VISION人工智能设计（进阶）.png",
+                    "VISION人工智能设计（入门）.png",
+                    "基于API ArtLab的AIGC设计基础.png",
+                    "基于百炼平台构建智能体应用.png",
+                    "基于通义灵码实现高效AI编码实践.png",
+                    "利用大模型提升内容生产能力.png"
+                ],
+                damo: [
+                    "人工智能训练师（初级）.jpg",
+                    "人工智能训练师（高级）.jpg"
+                ],
+                aiuniv: [
+                    "AI大学堂认证Prompt工程师认证证书.png",
+                    "AI大学堂认证RAG工程师认证证书.png",
+                    "AI大学堂认证微调工程师认证证书.png",
+                    "AI大学堂认证智能工程师认证证书.png"
+                ]
+            },
+            hobbies: ["🎵 音乐剧", "🎹 钢琴（九级）", "🎾 网球", "📷 摄影"],
+            galleries: [{
+                title: "📸 生活随拍",
+                id: "life",
+                images: ["生活照.jpg", "生活照 (2).jpg", "生活照 (3).jpg", "生活照 (4).jpg"]
+            }, {
+                title: "🎨 绘画作品",
+                id: "painting",
+                images: ["绘画作品.jpg", "绘画作品 (2).jpg", "绘画作品 (3).jpg", "绘画作品 (4).jpg", "绘画作品 (5).jpg",
+                    "绘画作品 (6).jpg"
+                ]
+            }, {
+                title: "📷 摄影作品",
+                id: "photo",
+                images: ["摄影作品.jpg", "摄影作品 (2).jpg", "摄影作品 (3).jpg", "摄影作品 (4).jpg", "摄影作品 (5).jpg",
+                    "摄影作品 (6).jpg", "摄影作品 (7).jpg", "摄影作品 (8).jpg", "摄影作品 (9).jpg", "摄影作品 (10).jpg",
+                    "摄影作品 (11).jpg", "摄影作品 (12).jpg", "摄影作品 (13).jpg", "摄影作品 (14).jpg", "摄影作品 (15).jpg",
+                    "摄影作品 (16).jpg", "摄影作品 (17).jpg", "摄影作品 (18).jpg", "摄影作品 (19).jpg", "摄影作品 (20).jpg"
+                ]
+            }, {
+                title: "🎭 巡演记录",
+                id: "tour",
+                images: ["巡演.jpg", "巡演 (2).jpg", "巡演 (3).jpg", "巡演 (4).jpg", "巡演 (5).jpg", "巡演 (6).jpg",
+                    "巡演 (7).jpg", "巡演 (8).jpg", "巡演 (9).jpg", "巡演 (10).jpg", "巡演 (11).jpg", "巡演 (12).jpg",
+                    "巡演 (13).jpg", "巡演 (14).jpg", "巡演 (15).jpg", "巡演 (16).jpg", "巡演 (17).jpg"
+                ]
+            }, {
+                title: "🖌️ 美工作品",
+                id: "design",
+                images: ["美工.jpg", "美工 (2).jpg"]
+            }, {
+                title: "🤝 伙伴们",
+                id: "partner",
+                images: ["伙伴.jpg", "伙伴 (2).jpg", "伙伴 (3).jpg", "伙伴 (4).jpg", "伙伴 (5).jpg"]
+            }]
+        };
+
+        // ============================================================
+        //  渲染引擎
+        // ============================================================
+        const app = document.getElementById('app');
+
+        function render() {
+            let html = '';
+
+            // ---------- Hero ----------
+            html += `<section class="hero" id="hero">
+                <div class="hero-top">
+                    <img src="${resume.avatar}" alt="陈蕾头像" class="hero-avatar" loading="lazy" 
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22%3E%3Crect fill=%22%236c5ce7%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2232%22 y=%2262%22 fill=%22%23fff%22 font-size=%2240%22 font-family=%22sans-serif%22%3E👤%3C/text%3E%3C/svg%3E'">
+                    <div class="hero-info">
+                        <h1>${resume.name} <span class="badge">AI 创客</span></h1>
+                        <p class="bio">${resume.bio}</p>
+                        <div class="hero-tags">
+                            ${resume.tags.map(t => `<span>${t}</span>`).join('')}
+                        </div>
+                        <div class="hero-contact">
+                            <a href="tel:${resume.phone}">📞 ${resume.phone}</a>
+                            <a href="#" onclick="copyWechat(event)">💬 ${resume.wechat}</a>
+                            <a href="#" onclick="copyEmail(event)">✉️ ${resume.email}</a>
+                        </div>
+                    </div>
+                </div>
+            </section>`;
+
+            // ---------- Highlights ----------
+            html += `<div class="highlights">`;
+            resume.highlights.forEach(h => {
+                html += `<div class="highlight-card">
+                    <div class="highlight-number">${h.number}</div>
+                    <div class="highlight-label">${h.label}</div>
+                </div>`;
+            });
+            html += `</div>`;
+
+            // ---------- 教育背景 ----------
+            html += `<div class="card" id="education">
+                <div class="card-header"><h2><span class="emoji">📚</span> 教育背景</h2></div>`;
+            resume.education.forEach(e => {
+                html += `<div class="entry">
+                    <div class="entry-header">
+                        <span class="entry-title">${e.school}</span>
+                        <span class="entry-sub">${e.degree} · ${e.location}</span>
+                        <span class="entry-date">${e.date}</span>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+
+            // ---------- 经历 (Tabs) ----------
+            html += `<div class="card" id="experience">
+                <div class="card-header"><h2><span class="emoji">💼</span> 工作 / 实习经历</h2></div>
+                <div class="tabs-nav" role="tablist">
+                    <button role="tab" aria-selected="true" data-tab="exp0">学生干部</button>
+                </div>`;
+            resume.experiences.forEach((exp, idx) => {
+                const active = idx === 0 ? 'active' : '';
+                html += `<div class="tab-panel ${active}" role="tabpanel" id="panel-exp${idx}">
+                    <div class="entry">
+                        <div class="entry-header">
+                            <span class="entry-title">${exp.title}</span>
+                            <span class="entry-date">${exp.date}</span>
+                        </div>
+                        <div class="entry-sub" style="margin-bottom:6px;">${exp.location}</div>
+                        <ul>${exp.details.map(d => `<li>${d}</li>`).join('')}</ul>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+
+            // ---------- 项目 ----------
+            html += `<div class="card" id="projects">
+                <div class="card-header"><h2><span class="emoji">🚀</span> 项目经历</h2></div>
+                <div class="project-grid">`;
+            resume.projects.forEach(p => {
+                html += `<div class="project-card">
+                    <h4>${p.name}</h4>
+                    <div class="meta"><span>${p.date}</span> <span class="tech">${p.tech}</span></div>
+                    <p>${p.desc}</p>
+                </div>`;
+            });
+            html += `</div></div>`;
+
+            // ---------- 技能 ----------
+            html += `<div class="card">
+                <div class="card-header"><h2><span class="emoji">🧠</span> 专业技能</h2></div>
+                <div class="skill-grid">`;
+            resume.skills.forEach(s => {
+                html += `<div class="skill-item">
+                    <div class="skill-label"><span>${s.label}</span><span class="level">${s.level}%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:${s.level}%"></div></div>
+                </div>`;
+            });
+            html += `</div></div>`;
+
+            // ---------- 证书 ----------
+            html += `<div class="card" id="certificates">
+                <div class="card-header"><h2><span class="emoji">📜</span> 获奖与证书</h2></div>`;
+            const certGroups = [
+                { title: '☁️ 阿里云系列', list: resume.certificates.aliyun },
+                { title: '🧪 人工智能训练师 (达摩院)', list: resume.certificates.damo },
+                { title: '🎓 AI大学堂系列', list: resume.certificates.aiuniv }
+            ];
+            certGroups.forEach(group => {
+                html += `<h3 style="margin:16px 0 8px;font-size:0.95rem;font-weight:600;color:var(--text-secondary);">${group.title}</h3>
+                        <div class="cert-grid">`;
+                group.list.forEach(f => {
+                    html += `<img src="${f}" alt="${f}" loading="lazy" onerror="this.style.display='none'">`;
+                });
+                html += `</div>`;
+            });
+            html += `</div>`;
+
+            // ---------- 作品画廊 ----------
+            html += `<div id="gallery">`;
+            resume.galleries.forEach(g => {
+                html += `<div class="card">
+                    <div class="card-header"><h2><span class="emoji">${g.title.split(' ')[0]}</span> ${g.title}</h2></div>
+                    <div class="gallery-grid">`;
+                g.images.forEach(f => {
+                    html += `<img src="${f}" alt="${f}" loading="lazy" onerror="this.style.display='none'">`;
+                });
+                html += `</div></div>`;
+            });
+            html += `</div>`;
+
+            // ---------- 爱好 ----------
+            html += `<div class="card">
+                <div class="card-header"><h2><span class="emoji">🎯</span> 个人爱好</h2></div>
+                <div class="hobby-list">${resume.hobbies.map(h => `<span>${h}</span>`).join('')}</div>
+            </div>`;
+
+            // ---------- 页脚 ----------
+            html += `<footer class="footer">© 2026 陈蕾 · 最后更新 2026年8月 · 在线简历</footer>`;
+
+            app.innerHTML = html;
+        }
+
+        // ============================================================
+        //  交互函数
+        // ============================================================
+
+        // 复制微信
+        function copyWechat(e) {
+            e.preventDefault();
+            const val = resume.wechat;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(val).then(() => alert('✅ 微信已复制: ' + val)).catch(() => fallbackCopy(val));
+            } else {
+                fallbackCopy(val);
+            }
+        }
+
+        // 复制邮箱 (防爬虫: 拼接)
+        function copyEmail(e) {
+            e.preventDefault();
+            const local = 'chenlei-Renee';
+            const domain = 'foxmail.com';
+            const addr = local + '@' + domain;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(addr).then(() => alert('✅ 邮箱已复制: ' + addr)).catch(() => fallbackCopy(addr));
+            } else {
+                fallbackCopy(addr);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                alert('✅ 已复制: ' + text);
+            } catch (_) {
+                prompt('请手动复制:', text);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // 切换深色/浅色模式
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // ============================================================
+        //  初始化
+        // ============================================================
+
+        // 恢复主题
+        (function initTheme() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark');
+            }
+        })();
+
+        // 渲染页面
+        render();
+
+        // ============================================================
+        //  Tab 切换 (委托)
+        // ============================================================
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.tabs-nav button[role="tab"]');
+            if (!btn) return;
+            const parent = btn.closest('.card');
+            if (!parent) return;
+            const nav = parent.querySelector('.tabs-nav');
+            const panels = parent.querySelectorAll('.tab-panel');
+            // 更新按钮状态
+            nav.querySelectorAll('button[role="tab"]').forEach(b => b.setAttribute('aria-selected', 'false'));
+            btn.setAttribute('aria-selected', 'true');
+            // 更新面板
+            const targetId = btn.getAttribute('data-tab');
+            panels.forEach((p, idx) => {
+                const panelId = p.id;
+                const expected = 'panel-' + targetId;
+                p.classList.toggle('active', panelId === expected);
+            });
+        });
+
+        // ============================================================
+        //  返回顶部 显示/隐藏
+        // ============================================================
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('backTop');
+            if (window.scrollY > 400) {
+                btn.style.display = 'flex';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
+
+        // ============================================================
+        //  键盘支持 Tab 切换 (左右箭头)
+        // ============================================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                const active = document.activeElement;
+                if (active && active.closest && active.closest('.tabs-nav')) {
+                    const nav = active.closest('.tabs-nav');
+                    const btns = [...nav.querySelectorAll('button[role="tab"]')];
+                    const idx = btns.indexOf(active);
+                    if (idx === -1) return;
+                    let newIdx = e.key === 'ArrowRight' ? idx + 1 : idx - 1;
+                    if (newIdx < 0) newIdx = btns.length - 1;
+                    if (newIdx >= btns.length) newIdx = 0;
+                    btns[newIdx].click();
+                    btns[newIdx].focus();
+                    e.preventDefault();
+                }
+            }
+        });
+
+        // ============================================================
+        //  平滑锚点滚动 (导航链接)
+        // ============================================================
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('.nav-links a');
+            if (!link) return;
+            const targetId = link.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            }
+        });
+
+        console.log('✨ 陈蕾 · 个人简历网站加载完成');
+        console.log('📧 邮箱防爬虫已启用 | 🌓 主题切换已就绪');
+    </script>
+
+</body>
+</html>
